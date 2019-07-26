@@ -65,28 +65,53 @@ libxrf_fit: Data structures, models, and fitting logic
   - Optional Dependencies: zeromq, qt-charts
   - Sources:
     - src/data_struct/analysis_job
+      - Stores information for a job to run, dataset directory, number of detectors, files to process, ect
     - src/data_struct/quantification_standard
+      - Storing quantification calibration curves
     - src/data_struct/element_quant
     - src/data_struct/element_info
+      - Class to hold element information from reference/xrf_library.csv
     - src/data_struct/fit_parameters
+      - Class used by optimizers and gauss_model.
+      - With mpfit you can put contraints on the min and max values for the fit parameters
     - src/data_struct/fit_element_map
+      - Dictionary <string, 2d array> that hold element counts after fitting
     - src/data_struct/params_override
+      - Structure that holds maps_fit_parameter_override.txt info
     - src/data_struct/spectra
+      - Data structure that hold the spectra, elapsed live time, elapsed real time, input counts, and output counts
+      - template class that default to float32 but can be compiled as double
     - src/data_struct/spectra_line
+      - One row of spectras
     - src/data_struct/spectra_volume
+      - Rows and Col's of spectras
     - src/data_struct/stream_block
+      - Used for streaming spectra. Holds info about the current pixel index, width, height of the dataset being loaded
     - src/quantification/models/quantification_model
+      - Model used to generate the quantification calibration curve
     - src/fitting/models/base_model
+      - Abstract class for all models 
     - src/fitting/models/gaussian_model
+      - Model used to generate model spectra
     - src/fitting/routines/base_fit_routine
+      - Abstract class for all fit routines
     - src/fitting/routines/param_optimized_fit_routine
+      - This class is used for integrated datasets, pass only 1 sepctra and optimize fit parameters to it.
     - src/fitting/routines/matrix_optimized_fit_routine
+      - Per pixel matrix fitting. 
     - src/fitting/routines/roi_fit_routine
+      - Per pixel roi fitting.
     - src/fitting/routines/nnls_fit_routine
+      - Per pixel non negative least squares fitting.
     - src/fitting/routines/svd_fit_routine
+      - Per pixel singluar value decomposition fitting.
     - src/fitting/optimizers/optimizer
+      - Abstract class for all optimizers
     - src/fitting/optimizers/mpfit_optimizer
+      - Optimize fit parameters with constraints 
     - src/fitting/optimizers/lmfit_optimizer
+      - Optimize fit parameters ( does not support constraints)
     - src/support
+      - Support libraries for MDA, NNLS, PyBind11
     - src/workflow/thread_pool
       - Thread Pool class
